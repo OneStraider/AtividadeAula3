@@ -19,6 +19,18 @@ public class BibliotecaService {
         this.bibliotecaRepository = bibliotecaRepository;
     }
 
+    public Livro atualizarLivro(Long id, Livro livroAtualizado) {
+        Livro livroExistente = buscarPorId(id);
+
+        livroExistente.setTitulo(livroAtualizado.getTitulo());
+        livroExistente.setAutor(livroAtualizado.getAutor());
+        livroExistente.setAnoPublicacao(livroAtualizado.getAnoPublicacao());
+        livroExistente.setIsbn(livroAtualizado.getIsbn());
+        livroExistente.setDisponivel(livroAtualizado.getDisponivel());
+
+        return bibliotecaRepository.save(livroExistente);
+    }
+
     public Livro cadastrarLivro(Livro livro) {
         if (livro.getTitulo() == null || livro.getTitulo().isBlank()) {
             throw new ResponseStatusException(BAD_REQUEST, "Título do livro não pode ser vazio");
@@ -51,5 +63,22 @@ public class BibliotecaService {
     public void removerLivro(Long id) {
         buscarPorId(id);
         bibliotecaRepository.deleteById(id);
+    }
+
+    public Livro alterarDisponibilidade(Long id, Boolean disponivel) {
+        Livro livro = buscarPorId(id);
+        livro.setDisponivel(disponivel);
+        return bibliotecaRepository.save(livro);
+    }
+
+    public List<Livro> buscarPorAutor(String autor) {
+        if (autor == null || autor.isBlank()) {
+            throw new ResponseStatusException(BAD_REQUEST, "Autor é obrigatório");
+        }
+        return bibliotecaRepository.findByAutor(autor);
+    }
+
+    public List<Livro> listarDisponiveis() {
+        return bibliotecaRepository.findDisponiveis();
     }
 }

@@ -35,6 +35,16 @@ public class AutorService {
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Autor não encontrado"));
     }
 
+    public Autor atualizarAutor(Long id, Autor autorAtualizado) {
+        Autor autorExistente = buscarPorId(id);
+
+        autorExistente.setNome(autorAtualizado.getNome());
+        autorExistente.setNacionalidade(autorAtualizado.getNacionalidade());
+        autorExistente.setDataNascimento(autorAtualizado.getDataNascimento());
+
+        return autorRepository.save(autorExistente);
+    }
+
     public void removerAutor(Long id) {
         buscarPorId(id);
         autorRepository.deleteById(id);

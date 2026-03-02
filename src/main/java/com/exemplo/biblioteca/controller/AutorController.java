@@ -11,11 +11,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/autores")
+
 public class AutorController {
 
     private final AutorService autorService;
@@ -45,4 +47,10 @@ public class AutorController {
     public void remover(@PathVariable Long id) {
         autorService.removerAutor(id);
     }
+
+    @PutMapping("/{id}")
+    public Autor atualizar(@PathVariable Long id, @RequestBody Autor autor) {
+        return autorService.atualizarAutor(id, autor);
+    }
+
 }

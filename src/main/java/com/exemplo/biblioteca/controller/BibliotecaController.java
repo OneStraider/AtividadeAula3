@@ -1,5 +1,6 @@
 package com.exemplo.biblioteca.controller;
 
+import org.springframework.web.bind.annotation.PutMapping;
 import com.exemplo.biblioteca.model.Livro;
 import com.exemplo.biblioteca.service.BibliotecaService;
 import org.springframework.http.HttpStatus;
@@ -46,9 +47,30 @@ public class BibliotecaController {
         return bibliotecaService.cadastrarLivro(livro);
     }
 
+    @PutMapping("/{id}")
+    public Livro atualizar(@PathVariable Long id, @RequestBody Livro livro) {
+        return bibliotecaService.atualizarLivro(id, livro);
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void remover(@PathVariable Long id) {
         bibliotecaService.removerLivro(id);
+    }
+
+    @PutMapping("/{id}/disponibilidade")
+    public Livro alterarDisponibilidade(@PathVariable Long id,
+                                        @RequestParam Boolean disponivel) {
+        return bibliotecaService.alterarDisponibilidade(id, disponivel);
+    }
+
+    @GetMapping("/autor")
+    public List<Livro> buscarPorAutor(@RequestParam String autor) {
+        return bibliotecaService.buscarPorAutor(autor);
+    }
+
+    @GetMapping("/disponiveis")
+    public List<Livro> listarDisponiveis() {
+        return bibliotecaService.listarDisponiveis();
     }
 }

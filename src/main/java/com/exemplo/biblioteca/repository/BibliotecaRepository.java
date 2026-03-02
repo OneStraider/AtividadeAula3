@@ -49,6 +49,19 @@ public class BibliotecaRepository {
                 .toList();
     }
 
+    public List<Livro> findByAutor(String autor) {
+        return livros.stream()
+                .filter(l -> l.getAutor() != null &&
+                        l.getAutor().equalsIgnoreCase(autor))
+                .toList();
+    }
+
+    public List<Livro> findDisponiveis() {
+        return livros.stream()
+                .filter(Livro::getDisponivel)
+                .toList();
+    }
+
     public void deleteById(Long id) {
         livros.removeIf(livro -> livro.getId().equals(id));
     }
